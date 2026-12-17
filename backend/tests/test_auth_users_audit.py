@@ -33,10 +33,10 @@ def test_contrasenas_guardadas_con_bcrypt(client):
 
 
 def test_sin_token_401_y_rol_no_autorizado_403(client, auth):
-    assert client.get("/api/auth/me").status_code == 401
+    assert client.get("/api/sensors").status_code == 401
     assert client.get("/api/users", headers=auth("coord")).status_code == 403
     assert client.get("/api/audit", headers=auth("analyst")).status_code == 403
-    assert client.get("/api/users", headers=auth("citizen")).status_code == 403
+    assert client.get("/api/dashboard", headers=auth("citizen")).status_code == 403
 
 
 def test_admin_crea_usuario_cambia_rol_y_desactiva(client, auth):
