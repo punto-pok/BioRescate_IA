@@ -9,8 +9,8 @@ Sistema web de vigilancia temprana de incendios en páramos (Caldas y Risaralda)
 | Wilmer Steeven Acosta Mier | Backend de las 14 historias (API, base de datos, detección, seguridad TLS, pruebas), simulador, sistema de diseño, ingreso y panel principal |
 | Santiago Felipe Quitiaquez Guacas | Pantallas del frontend: mapa, alertas, reporte de incendio, sensores, incidentes, usuarios, auditoría y umbrales |
 
-- Jira: _[pegar enlace del proyecto]_
-- Video: _[pegar enlace]_
+- Jira: https://bio-rescate-ai.atlassian.net/jira/software/projects/BIO/boards/67 (proyecto BIO, Sprint 1)
+- Video: _[pendiente: enlace de YouTube o Drive]_
 
 ## Tecnologías
 
