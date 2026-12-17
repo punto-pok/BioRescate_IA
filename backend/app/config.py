@@ -16,7 +16,13 @@ class Settings(BaseSettings):
     jwt_expires_minutes: int = 480
     session_idle_minutes: int = 30
     seed_password: str = "BioRescate2026!"
-    cors_origins: str = "http://localhost:5173"
+    cors_origins: str = "https://localhost:5173"
+    # HU-37: llave AES-256 para el cifrado en reposo (python -m app.crypto genera una)
+    data_key: str
+    # HU-37: rechaza peticiones que no lleguen cifradas (directas o detrás de un proxy TLS)
+    https_only: bool = True
+    ssl_certfile: str = "certs/biorescate-cert.pem"
+    ssl_keyfile: str = "certs/biorescate-key.pem"
 
     @property
     def cors_list(self) -> list[str]:

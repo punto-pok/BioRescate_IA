@@ -24,6 +24,20 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.middleware("http")
+async def https_only(request: Request, call_next):
+    """HU-37: solo se atiende tráfico cifrado (el servidor exige TLS 1.3, ver serve.py)."""
+    settings = get_settings()
+    scheme = request.headers.get("x-forwarded-proto", request.url.scheme)
+    if settings.https_only and scheme != "https":
+        return JSONResponse(status_code=403, content={
+            "error": "Conexión sin cifrar rechazada. Use HTTPS.", "code": "HTTPS_REQUIRED"})
+    response = await call_next(request)
+    if scheme == "https":
+        response.headers["Strict-Transport-Security"] = "max-age=31536000"
+    return response
+
+
 VALIDATION_MESSAGES = {
     "missing": "es obligatorio",
     "string_too_short": "debe tener al menos {min_length} caracteres",
