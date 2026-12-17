@@ -1,0 +1,30 @@
+.login { display: grid; grid-template-columns: 1.15fr 1fr; min-height: 100vh; background: var(--papel); }
+
+.login-map { position: relative; background: var(--musgo); overflow: hidden; display: flex; align-items: flex-end; }
+.contours { position: absolute; inset: 0; width: 100%; height: 100%; }
+.contours path {
+  fill: none; stroke: var(--frailejon); stroke-width: 1; opacity: 0.55;
+  stroke-dasharray: 2400; stroke-dashoffset: 2400;
+  animation: trazo 1.6s ease-out forwards;
+}
+.contours path.index { stroke-width: 1.8; opacity: 0.8; }
+.contours .ember { fill: #e2562b; }
+.contours .ember-ring { fill: none; stroke: #e2562b; stroke-width: 2; transform-origin: 402px 300px; animation: pulso 2.4s ease-out 1.6s infinite; opacity: 0; }
+@keyframes trazo { to { stroke-dashoffset: 0; } }
+@keyframes pulso { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(5); opacity: 0; } }
+
+.login-map-text { position: relative; padding: 48px; color: var(--papel); max-width: 42rem; }
+.login-map-text h1 { font-size: clamp(3rem, 6.4vw, 5.75rem); font-weight: 500; white-space: nowrap; letter-spacing: -0.01em; line-height: 0.95; }
+.login-map-text p { color: var(--frailejon-claro); font-size: var(--t-lg); margin-top: 12px; }
+.login-map-text .login-product { margin: 0 0 6px; font-family: var(--font-cond); font-size: var(--t-lg); color: var(--frailejon); }
+
+.login-form { align-self: center; justify-self: center; width: min(400px, 100% - 48px); display: flex; flex-direction: column; gap: 18px; padding: 40px 0; }
+.login-form h2 { font-size: var(--t-2xl); margin-bottom: 6px; }
+.login-form .btn { padding: 12px; font-size: var(--t-md); }
+.login-foot { font-size: var(--t-xs); }
+
+@media (max-width: 860px) {
+  .login { grid-template-columns: 1fr; }
+  .login-map { min-height: 260px; }
+  .login-map-text { padding: 28px; }
+}

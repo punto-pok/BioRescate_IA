@@ -1,0 +1,43 @@
+/* Sistema visual de BioRescate AI: colores tomados del páramo.
+   Neblina para el fondo, musgo para la estructura, frailejón para lo secundario,
+   laguna para las acciones y brasa reservado únicamente para riesgo y alertas. */
+:root {
+  --neblina: #e9eeea;
+  --neblina-2: #dfe6e1;
+  --papel: #fbfcfb;
+  --musgo: #1f3b33;
+  --musgo-2: #2c5246;
+  --frailejon: #8fa88a;
+  --frailejon-claro: #c9d6c5;
+  --laguna: #24607d;
+  --laguna-claro: #d5e5ec;
+  --tinta: #17241f;
+  --tinta-suave: #4b5c55;
+
+  /* Escala de riesgo (HU-12) y severidad: solo se usa para comunicar peligro */
+  --riesgo-bajo: #5f8f5a;
+  --riesgo-moderado: #d6a21e;
+  --riesgo-alto: #e0702a;
+  --riesgo-extremo: #b3261e;
+  --riesgo-sin: #9aa7a1;
+
+  --font: 'Barlow', system-ui, sans-serif;
+  --font-cond: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+
+  /* Escala tipográfica (razón 1.25) */
+  --t-xs: 0.8rem;
+  --t-sm: 0.9rem;
+  --t-md: 1rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.563rem;
+  --t-2xl: 1.953rem;
+  --t-3xl: 2.441rem;
+
+  /* Radios según jerarquía: estructura recta, piezas pequeñas redondeadas */
+  --r-panel: 4px;
+  --r-control: 8px;
+  --r-chip: 999px;
+
+  --sombra-flotante: 0 12px 32px -12px rgba(23, 36, 31, 0.35);
+  --foco: 0 0 0 3px rgba(36, 96, 125, 0.45);
+}
