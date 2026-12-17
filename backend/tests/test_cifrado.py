@@ -24,3 +24,16 @@ def test_contrasenas_guardadas_solo_con_hash_bcrypt():
     with SessionLocal() as db:
         hashes = db.scalars(select(User.password_hash)).all()
     assert hashes and all(h.startswith("$2b$") and PASSWORD not in h for h in hashes)
+
+
+def test_fotos_de_reportes_guardadas_cifradas_con_aes256(client, auth):
+    photo = "data:image/png;base64," + base64.b64encode(b"\x89PNG foto del incendio").decode()
+    r = client.post("/api/alerts/manual", headers=auth("brig"), json={
+        "latitude": 4.785, "longitude": -75.41, "description": "Llamas visibles junto al sendero", "photo": photo})
+    assert r.status_code == 201, r.text
+    alert_id = r.json()["item"]["id"]
+    with SessionLocal() as db:
+        stored = db.get(Alert, alert_id).photo
+    assert stored.startswith("aes256gcm:") and "PNG" not in stored and photo not in stored
+    full = client.get(f"/api/alerts/{alert_id}", headers=auth("coord")).json()["item"]
+    assert full["photo"] == photo

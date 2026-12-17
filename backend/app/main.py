@@ -8,7 +8,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .config import get_settings
 from .db import engine
-from .routers import audit, auth, ingest, sensors, users
+from .routers import alerts, audit, auth, incidents, ingest, sensors, users
 
 app = FastAPI(
     title="BioRescate AI",
@@ -88,5 +88,5 @@ def health():
     return {"status": "ok", "service": "biorescate-ai"}
 
 
-for module in (auth, users, audit, sensors, ingest):
+for module in (auth, users, audit, sensors, ingest, alerts, incidents):
     app.include_router(module.router)
