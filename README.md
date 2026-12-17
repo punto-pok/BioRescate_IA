@@ -10,7 +10,7 @@ Sistema web de vigilancia temprana de incendios en páramos (Caldas y Risaralda)
 | Santiago Felipe Quitiaquez Guacas | Pantallas del frontend: mapa, alertas, reporte de incendio, sensores, incidentes, usuarios, auditoría y umbrales |
 
 - Jira: https://bio-rescate-ai.atlassian.net/jira/software/projects/BIO/boards/67 (proyecto BIO, Sprint 1)
-- Video: _[pendiente: enlace de YouTube o Drive]_
+- Video: https://youtu.be/7sKb77yXnWQ
 
 ## Tecnologías
 
