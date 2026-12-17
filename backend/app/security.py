@@ -83,7 +83,9 @@ def get_current_user(request: Request, db: Session = Depends(get_db)) -> User:
         db.commit()
         raise ApiError(401, "La sesión se cerró por inactividad.", "SESSION_IDLE_TIMEOUT")
 
-    if (now - _as_utc(session.last_activity_at)).total_seconds() >= TOUCH_EVERY_SECONDS:
+    # HU-45: las consultas automáticas de la interfaz (X-Background: 1) no cuentan como actividad del usuario
+    background = request.headers.get("X-Background") == "1"
+    if not background and (now - _as_utc(session.last_activity_at)).total_seconds() >= TOUCH_EVERY_SECONDS:
         session.last_activity_at = now
         db.commit()
 

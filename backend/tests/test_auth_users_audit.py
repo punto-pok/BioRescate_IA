@@ -92,3 +92,21 @@ def test_sesion_se_cierra_por_inactividad(client, auth):
     assert r.status_code == 401 and r.json()["code"] == "SESSION_IDLE_TIMEOUT"
     logs = client.get("/api/audit?action=AUTH_SESSION_TIMEOUT", headers=auth("admin")).json()["items"]
     assert logs
+
+
+def test_consultas_automaticas_no_mantienen_viva_la_sesion(client):
+    token = client.post("/api/auth/login", json={"email": EMAILS["rescue"], "password": PASSWORD}).json()["token"]
+    h = {"Authorization": f"Bearer {token}"}
+    with SessionLocal() as db:
+        session = db.query(UserSession).order_by(UserSession.created_at.desc()).first()
+        session.last_activity_at = utcnow() - timedelta(minutes=29)
+        db.commit()
+        sid = session.id
+    # El panel consulta la API sola cada pocos segundos: eso no cuenta como actividad del usuario
+    assert client.get("/api/auth/me", headers={**h, "X-Background": "1"}).status_code == 200
+    with SessionLocal() as db:
+        session = db.get(UserSession, sid)
+        session.last_activity_at = session.last_activity_at - timedelta(minutes=2)
+        db.commit()
+    r = client.get("/api/auth/me", headers=h)
+    assert r.status_code == 401 and r.json()["code"] == "SESSION_IDLE_TIMEOUT"

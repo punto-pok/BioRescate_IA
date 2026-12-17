@@ -4,6 +4,7 @@ import { LogOut } from 'lucide-react';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { ROUTES } from '../routes.jsx';
+import IdleGuard from './IdleGuard.jsx';
 import { RISK_COLOR } from './ui.jsx';
 
 function Mark() {
@@ -22,7 +23,7 @@ function RiskRibbon() {
   const [zones, setZones] = useState(null);
   useEffect(() => {
     let alive = true;
-    const load = () => api('/zones/risk').then((d) => alive && setZones(d.items)).catch(() => {});
+    const load = () => api('/zones/risk', { background: true }).then((d) => alive && setZones(d.items)).catch(() => {});
     load();
     const timer = setInterval(load, 15000);
     return () => {
@@ -89,6 +90,7 @@ export default function Shell({ children }) {
       <div className="main">
         <RiskRibbon />
         <main className="content">{children}</main>
+        <IdleGuard />
       </div>
     </div>
   );

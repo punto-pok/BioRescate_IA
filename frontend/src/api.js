@@ -1,4 +1,5 @@
-// Cliente de la API: agrega el token y maneja la sesión cerrada por inactividad (HU-28).
+// Cliente de la API: agrega el token y maneja la sesión cerrada por inactividad (HU-45).
+// background: true marca las consultas automáticas, que no cuentan como actividad del usuario.
 const TOKEN_KEY = 'biorescate_token';
 
 export const getToken = () => sessionStorage.getItem(TOKEN_KEY);
@@ -15,13 +16,14 @@ export class ApiError extends Error {
 
 const SESSION_CODES = ['SESSION_IDLE_TIMEOUT', 'SESSION_ENDED', 'SESSION_EXPIRED'];
 
-export async function api(path, { method = 'GET', body, headers } = {}) {
+export async function api(path, { method = 'GET', body, headers, background = false } = {}) {
   const token = getToken();
   const response = await fetch(`/api${path}`, {
     method,
     headers: {
       'Content-Type': 'application/json',
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...(background ? { 'X-Background': '1' } : {}),
       ...headers,
     },
     body: body === undefined ? undefined : JSON.stringify(body),
@@ -31,6 +33,7 @@ export async function api(path, { method = 'GET', body, headers } = {}) {
   if (response.status === 401 && SESSION_CODES.includes(data.code)) {
     setToken(null);
     sessionStorage.removeItem('biorescate_user');
+    sessionStorage.removeItem('biorescate_idle');
     const motivo = data.code === 'SESSION_IDLE_TIMEOUT' ? 'inactividad' : 'sesion';
     if (!window.location.pathname.startsWith('/ingresar')) {
       window.location.assign(`/ingresar?motivo=${motivo}`);

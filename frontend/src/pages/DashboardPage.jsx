@@ -26,7 +26,7 @@ export default function DashboardPage() {
   useEffect(() => {
     let alive = true;
     const load = () =>
-      api('/dashboard')
+      api('/dashboard', { background: true })
         .then((d) => alive && (setData(d), setError('')))
         .catch((e) => alive && setError(e.message));
     load();
