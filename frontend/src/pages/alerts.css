@@ -1,0 +1,11 @@
+.siren {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: var(--riesgo-extremo); color: #fff; padding: 16px 20px; border-radius: var(--r-panel);
+  animation: sirena 1s ease-in-out 3;
+}
+.siren p { opacity: 0.9; white-space: pre-wrap; }
+@keyframes sirena { 50% { background: #e0702a; } }
+
+.review-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.review-facts small { display: block; color: var(--tinta-suave); font-size: var(--t-xs); }
+.review-photo { max-width: 100%; max-height: 320px; border-radius: var(--r-control); object-fit: contain; background: var(--neblina); }
