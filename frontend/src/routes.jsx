@@ -1,10 +1,11 @@
 // Registro de pantallas: cada entrada crea la ruta y su acceso en el menú lateral.
-import { LayoutDashboard, Map, Siren, Flame, RadioTower } from 'lucide-react';
+import { LayoutDashboard, Map, Siren, Flame, RadioTower, ClipboardList } from 'lucide-react';
 import DashboardPage from './pages/DashboardPage.jsx';
 import MapPage from './pages/MapPage.jsx';
 import AlertsPage from './pages/AlertsPage.jsx';
 import ReportPage from './pages/ReportPage.jsx';
 import SensorsPage from './pages/SensorsPage.jsx';
+import IncidentsPage from './pages/IncidentsPage.jsx';
 
 export const STAFF = ['Administrador', 'Coordinador', 'Analista', 'Brigadista', 'Operador de dron'];
 export const EVERYONE = [...STAFF, 'Ciudadano'];
@@ -16,6 +17,7 @@ export const ROUTES = [
   { path: '/alertas', label: 'Alertas', icon: Siren, roles: STAFF, element: <AlertsPage /> },
   { path: '/reportar', label: 'Reportar incendio', icon: Flame, roles: REPORTERS, element: <ReportPage /> },
   { path: '/sensores', label: 'Sensores', icon: RadioTower, roles: STAFF, element: <SensorsPage /> },
+  { path: '/incidentes', label: 'Incidentes', icon: ClipboardList, roles: STAFF, element: <IncidentsPage /> },
 ];
 
 // El Ciudadano no tiene panel: su página de inicio es la primera ruta que tenga permitida.
