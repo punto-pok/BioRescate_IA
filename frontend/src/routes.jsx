@@ -1,9 +1,12 @@
 // Registro de pantallas: cada entrada crea la ruta y su acceso en el menú lateral.
+import { LayoutDashboard } from 'lucide-react';
+import DashboardPage from './pages/DashboardPage.jsx';
 
 export const STAFF = ['Administrador', 'Coordinador', 'Analista', 'Brigadista', 'Rescatista'];
 export const EVERYONE = [...STAFF, 'Ciudadano'];
 
 export const ROUTES = [
+  { path: '/', label: 'Panel', icon: LayoutDashboard, roles: STAFF, element: <DashboardPage /> },
 ];
 
 // El Ciudadano no tiene panel: su página de inicio es la primera ruta que tenga permitida.
